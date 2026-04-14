@@ -1,6 +1,6 @@
 # Legal Services Landing Page
 
-A modern, high-performance landing page design for a legal services firm, built with React, TypeScript, and Vite.
+A modern landing page design for a legal services firm, built with React and TypeScript.
 
 ## Overview
 
