@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* --- Brand Colors (60-30-10 rule: cream-navy-gold) --- */
+  --color-navy: #0C1A2E;
+  --color-navy-light: #1a2d47;
+  --color-navy-dark: #070f1a;
+  --color-cream: #F8F5EF;
+  --color-cream-dark: #EDE8DE;
+  --color-cream-light: #FDFCF9;
+  --color-gold: #C9A84C;
+  --color-gold-light: #D4B76A;
+  --color-gold-dark: #B8962E;
+
+  /* --- Typography (serif for headings, sans for body text) --- */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Assistant', sans-serif;
+
+  /* --- Custom Shadows --- */
+  --shadow-gold: 0 10px 40px rgba(201, 168, 76, 0.3);
+  --shadow-gold-lg: 0 20px 60px rgba(201, 168, 76, 0.4);
+  --shadow-navy: 0 10px 40px rgba(12, 26, 46, 0.15);
+  --shadow-navy-lg: 0 20px 60px rgba(12, 26, 46, 0.25);
+
+  /* --- Custom Easing Functions --- */
+  --ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-gold: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* --- Animations  --- */
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.6s ease forwards;
+  --animate-slide-in-left: slide-in-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ==========
+   KEYFRAMES
+   ========== */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.5); }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 100%; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ============
+   BASE STYLES
+   ============ */
+
+@layer base {
+  * {
+    border-color: var(--color-cream-dark);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  h1 { font-size: clamp(36px, 5vw, 64px); }
+  h2 { font-size: clamp(30px, 4vw, 48px); }
+  h3 { font-size: clamp(26px, 3vw, 36px); }
+  h4 { font-size: clamp(22px, 2vw, 28px); }
+  h5 { font-size: clamp(18px, 1.5vw, 22px); }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+
+/* Gold underline that animates on hover — used on nav links and text CTAs */
+@utility gold-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-gold);
+    transition: width 0.25s var(--ease-expo-out);
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+/* Primary CTA button — gold background with scale + glow on hover */
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-gold-light);
+    transform: scale(1.03);
+    box-shadow: 0 10px 40px rgba(201, 168, 76, 0.5);
+  }
+}
+
+/* Secondary CTA — bordered outline style for less prominent actions */
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border: 2px solid var(--color-gold);
+  color: var(--color-cream);
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-gold) 10%, transparent);
+    color: var(--color-gold);
+  }
+}
+
+/* Small uppercase gold label used above section headings */
+@utility section-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+/* Subtle card lift on hover — elevates and adds depth shadow */
+@utility card-lift {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(12, 26, 46, 0.15);
+  }
+}
+
+/* Navy background section helper */
+@utility section-navy {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+}
+
+/* Cream background section helper */
+@utility section-cream {
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+}
+
+/* Bottom-border-only form input style used in the consultation form */
+@utility input-underline {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-navy) 20%, transparent);
+  padding: 0.75rem 0;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--color-navy) 50%, transparent);
+  }
+}
+
+/* ====================
+   AUTOFILL OVERRIDES
+   ==================== */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: #F8F5EF !important;
+  transition: background-color 0s 99999s, border-color 0.3s ease !important;
+  caret-color: #F8F5EF;
+}
+
+/* ==============
+   GLOBAL STYLES
+   ============== */
+
+/* Brand-colored text selection to reinforce the gold accent color */
+::selection {
+  background-color: rgba(201, 168, 76, 0.3);
+  color: #0C1A2E;
+}
+
+/* Gold focus ring for keyboard navigation (accessibility) */
+*:focus-visible {
+  border-bottom: 2px solid #C9A84C;
+}
+
+/* Cream placeholder background while images load to prevent layout flash */
+img {
+  background-color: #F8F5EF;
+}
+
+/* Prevent accidental text selection on clickable elements */
+button,
+a {
+  user-select: none;
+}
+
+/* Smooth transitions on all interactive elements by default */
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.3s ease;
+}
+
+/* Make the native date picker indicator visually clickable */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.reveal-item.animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* ==============
+   ACCESSIBILITY
+   ============== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* =================
+   CUSTOM SCROLLBAR
+   ================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
